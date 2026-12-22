@@ -1,0 +1,18 @@
+{
+  "name": "Ferry Falls",
+  "region": "ember",
+  "landmark": "falls",
+  "ground": [[0, 10], [0, 3], [8, 3], [11, 2], [13, 2], [16, 3], [36, 3], [36, 6.4], [46, 6.4], [46, 14]],
+  "start": 2.5,
+  "flag": 43,
+  "par": 40,
+  "creatures": [["rollo", 6.7], ["nib", 30.95], ["hoot", 37.2]],
+  "berries": [5.5, [12, 3.5], 18, [25, 3.5], 40],
+  "pits": [[20, 29.6]],
+  "things": [
+    { "kind": "ferry", "from": [8, 3], "to": [13.6, 3], "width": 2.4, "travel": 3.4, "wait": 1.8, "offset": 6.24 },
+    { "kind": "ferry", "from": [20, 3], "to": [27.2, 3], "width": 2.4, "travel": 3.8, "wait": 2, "offset": 8.12 },
+    { "kind": "ferry", "from": [33.6, 3], "to": [33.6, 6.4], "width": 2.4, "travel": 2.4, "wait": 1.8, "offset": 1.68 }
+  ],
+  "walkthrough": [[0, "right"], [168, "none"], [216, "left"], [240, "none"], [312, "left"], [336, "none"], [500, "right"], [596, "none"], [668, "right"], [764, "none"], [836, "right"], [908, "none"], [1136, "right"], [1367, "left"], [1559, "none"], [1703, "right"], [1727, "none"], [1810, "right"], [1930, "none"], [2002, "right"], [2098, "none"], [2146, "right"], [2218, "none"], [2314, "right"], [2338, "none"], [2518, "right"], [2748, "left"], [2823, "none"], [2895, "right"], [2991, "none"], [3087, "right"], [3111, "none"], [3159, "right"], [3183, "none"], [3255, "right"], [3279, "none"], [3339, "right"], [3759, "none"]]
+}

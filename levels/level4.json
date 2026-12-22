@@ -1,0 +1,16 @@
+{
+  "name": "Whistling Ledges",
+  "region": "downs",
+  "landmark": "pinwheels",
+  "ground": [[0, 12], [0, 2], [22, 2], [22, 5.6], [36, 5.6], [36, 13]],
+  "start": 3,
+  "flag": 32,
+  "par": 18,
+  "creatures": [["puffkin", 9.45], ["gawp", 17.45], ["trundle", 25.95]],
+  "berries": [11, 13.5, 16, 27],
+  "things": [
+    { "kind": "wind", "x": 6.4, "width": 1.8, "height": 3, "force": [0, 17] },
+    { "kind": "wind", "x": 19, "width": 3, "height": 5.4, "force": [0, 17] }
+  ],
+  "walkthrough": [[60, "right"], [713, "none"], [857, "split"], [906, "right"], [1688, "none"]]
+}

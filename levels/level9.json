@@ -1,0 +1,18 @@
+{
+  "name": "Low Bridge",
+  "region": "moon",
+  "landmark": "bridge",
+  "ground": [[0, 12], [0, 3], [16, 3], [16, 1.4], [26, 1.4], [26, 3], [40, 3], [40, 4.1], [49, 4.1], [49, 13]],
+  "start": 2.5,
+  "flag": 46,
+  "par": 33,
+  "creatures": [["bogle", 8.95], ["glim", 27.2], ["moth", 38.2]],
+  "berries": [5, 8, 29.5, 31, 43],
+  "blocks": [[[22, 4.3], [24.5, 4.3], [24.5, 13], [22, 13]]],
+  "gates": [{ "x": 36, "width": 0.7, "height": 8, "weight": 4, "plate": [32, 36] }],
+  "things": [
+    { "kind": "thorns", "x": 16.4, "width": 9.2 },
+    { "kind": "ferry", "from": [16, 3], "to": [20, 3], "width": 6, "travel": 3.2, "wait": 3.5, "offset": 4.4 }
+  ],
+  "walkthrough": [[60, "right"], [468, "left"], [684, "none"], [732, "right"], [780, "none"], [1080, "right"], [1320, "none"], [1368, "right"], [1440, "none"], [1512, "right"], [1536, "none"], [1584, "left"], [1599, "split"], [1600, "none"], [1897, "right"], [2319, "gather"], [2454, "release"], [2668, "both"], [2734, "right"], [3081, "none"]]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Gorge of Sighs",
+  "region": "moon",
+  "landmark": "chasm",
+  "ground": [[0, 14], [0, 4], [40, 4], [40, 7], [48, 7], [48, 15]],
+  "start": 2.5,
+  "flag": 45,
+  "par": 24,
+  "creatures": [["glim", 7.95], ["moth", 28.45], ["bogle", 40.7]],
+  "berries": [5, 7, 9, [21.5, 5.4], 43],
+  "pits": [[16, 27]],
+  "gates": [{ "x": 34.5, "width": 0.7, "height": 8, "weight": 4, "plate": [30.5, 34.5] }],
+  "things": [
+    { "kind": "wind", "x": 16, "width": 11, "y": 1.4, "height": 4.4, "force": [0, 14] },
+    { "kind": "spring", "x": 37, "width": 1.5, "kick": 9.4, "most": 10 }
+  ],
+  "walkthrough": [[60, "right"], [553, "left"], [817, "none"], [865, "right"], [937, "none"], [985, "left"], [1033, "none"], [1108, "split"], [1157, "right"], [1766, "gather"], [1794, "release"], [2246, "none"]]
+}

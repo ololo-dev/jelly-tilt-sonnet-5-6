@@ -1,0 +1,16 @@
+{
+  "name": "Lantern Hollow",
+  "region": "downs",
+  "lanterns": true,
+  "landmark": "lanterns",
+  "ground": [[0, 11], [0, 1.8], [7, 1.8], [7, 3], [38, 3], [50, 3], [53, 2.4], [58, 2.4], [58, 11]],
+  "start": 2.5,
+  "flag": 54,
+  "par": 28,
+  "creatures": [["gawp", 10.45], ["trundle", 27.95], ["puffkin", 46.45]],
+  "berries": [9.5, 11.5, 13.3, 15.1, 16.8, 18.5],
+  "blocks": [[[21, 4.3], [24, 4.3], [24, 12], [21, 12]]],
+  "gates": [{ "x": 33, "width": 0.7, "height": 8, "weight": 6, "plate": [29, 33] }],
+  "pits": [[41, 45.5]],
+  "walkthrough": [[48, "right"], [387, "both"], [453, "right"], [1131, "none"], [1227, "split"], [1228, "right"], [1804, "gather"], [1970, "release"], [2289, "both"], [2355, "right"], [2679, "none"]]
+}

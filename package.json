@@ -1,0 +1,18 @@
+{
+  "name": "dollop-tipping-hills",
+  "version": "0.1.0",
+  "description": "Tilt the world to roll a soft jelly to the flag.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "play": "node play.js",
+    "music": "node music.js",
+    "coverage": "node --test --experimental-test-coverage",
+    "capture": "node tools/capture.js"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}

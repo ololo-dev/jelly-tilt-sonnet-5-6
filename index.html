@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Dollop and the Tipping Hills</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='18' r='12' fill='%23e03a68' stroke='%232a2233' stroke-width='2.5'/></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="on-map">
+<canvas id="view" role="img" aria-label="Dollop, a raspberry jelly, in a level of hills"></canvas>
+
+<header>
+  <div id="score" class="card">
+    <span><b id="time">0.00</b> s <small id="par"></small></span>
+    <span id="level-name"></span>
+    <span class="counts">
+      <span title="Berries eaten"><i class="berry"></i><b id="berries"></b></span>
+      <span title="Jelly left in the level, in singles"><i class="jelly"></i><b id="left"></b></span>
+      <span title="Jelly home, in singles">⚑ <b id="home"></b></span>
+    </span>
+  </div>
+  <canvas id="map" class="card" aria-label="Where everything is in the level"></canvas>
+  <nav>
+    <span class="bar">
+      <button id="leave" class="card" type="button" title="Back to the map (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 3 6-2v13l-6 2-6-3-6 2zM9 4v13M15 7v13"/></svg> <span>Map</span></button>
+      <button id="calm" class="card" type="button" title="Less motion" aria-label="Less motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c3-3 6-3 9 0s6 3 9 0M3 16h18"/></svg> <span>Calm</span></button>
+      <button id="demo" class="card" type="button" aria-pressed="false" title="Demo (P)">▶ <span>Demo</span></button>
+      <button id="restart" class="card" type="button" title="Start again (R)">↻ <span>Restart</span></button>
+    </span>
+    <span class="bar">
+      <button id="pause" class="card" type="button" title="Pause (Esc)" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg> <span>Pause</span></button>
+      <button id="music" class="card audio" type="button" title="Music on or off" aria-label="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg> <span>Music</span></button>
+      <button id="sound" class="card audio" type="button" title="Sounds on or off" aria-label="Sounds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM17 8.5a5 5 0 0 1 0 7M20 6a9 9 0 0 1 0 12"/></svg> <span>Sounds</span></button>
+    </span>
+  </nav>
+</header>
+
+<button id="demo-note" class="card" type="button" hidden></button>
+<p id="toast" class="card" role="status" hidden></p>
+
+<div id="finish" class="card" role="status" hidden>
+  <strong id="finish-title"></strong>
+  <ol class="earned">
+    <li id="star-finish"><i>★</i><span>Finished</span></li>
+    <li id="star-berries"><i>★</i><span id="finish-berries"></span></li>
+    <li id="star-par"><i>★</i><span id="finish-par"></span></li>
+  </ol>
+  <b id="finish-time"></b>
+  <span id="finish-more"></span>
+  <span class="ranking"><span id="finish-rank" role="status"></span> <button id="join" type="button" hidden></button></span>
+  <span class="choices">
+    <button id="to-map" type="button">Map <kbd>M</kbd></button>
+    <button id="to-board" type="button">Tables</button>
+    <button id="again" type="button">Again <kbd>R</kbd></button>
+    <button id="next" type="button">Next <kbd>Enter</kbd></button>
+  </span>
+</div>
+
+<footer>
+  <button id="tilt-left" class="tilt" type="button" aria-label="Tilt left">
+    <svg viewBox="0 0 48 48"><path d="M37 33C35 18 21 13 11 22M9 12l1 12 12 1"/></svg>
+  </button>
+  <div id="help">
+    <div id="charge" hidden><i></i></div>
+    <p id="hint" class="card">
+      <span class="keys"><kbd>←</kbd><kbd>→</kbd> tilt · hold both, let go: <b>bump</b> · <kbd>R</kbd> again · <kbd>P</kbd> demo · <kbd>Esc</kbd> pause</span>
+      <span class="thumbs">Hold both arrows, let go: <b>bump!</b></span>
+    </p>
+    <div id="acts">
+      <button id="split" class="act card" type="button">✹ Split <kbd>S</kbd></button>
+      <button id="gather" class="act card" type="button">◎ Hold: gather <kbd>W</kbd></button>
+    </div>
+  </div>
+  <button id="tilt-right" class="tilt" type="button" aria-label="Tilt right">
+    <svg viewBox="0 0 48 48"><path d="M11 33c2-15 16-20 26-11M39 12l-1 12-12 1"/></svg>
+  </button>
+</footer>
+
+<div id="shade"></div>
+<div id="paused" class="card" role="status" hidden>
+  <strong>Paused</strong>
+  <button id="resume" type="button">▶ Go on <kbd>Esc</kbd></button>
+</div>
+
+<section id="atlas" aria-label="World map">
+  <div class="title">
+    <h1 class="card">Dollop and the Tipping Hills</h1>
+    <b id="total" class="card" title="Stars earned"></b>
+    <button id="tables" class="card" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 4 3 4M17 6h3c0 3-1 4-3 4M12 14v4M8 20h8"/></svg> <span>Tables</span></button>
+    <button id="map-calm" class="card" type="button" title="Less motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c3-3 6-3 9 0s6 3 9 0M3 16h18"/></svg> <span>Calm</span></button>
+    <button id="map-music" class="card audio" type="button" title="Music on or off" aria-label="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg> <span>Music</span></button>
+    <button id="map-sound" class="card audio" type="button" title="Sounds on or off" aria-label="Sounds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM17 8.5a5 5 0 0 1 0 7M20 6a9 9 0 0 1 0 12"/></svg> <span>Sounds</span></button>
+    <button id="forget" class="card" type="button" title="Forget all progress" aria-label="Forget all progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg> <span>Forget all…</span></button>
+  </div>
+  <div id="scroll">
+    <div id="world">
+      <canvas id="terrain" aria-hidden="true"></canvas>
+      <canvas id="life" aria-hidden="true"></canvas>
+      <ol id="places"></ol>
+    </div>
+  </div>
+</section>
+
+<p id="sound-hint" class="card" hidden>♪ Touch or press a key to hear the game</p>
+
+<dialog id="board" class="card" aria-labelledby="board-title">
+  <div class="board-head">
+    <h2 id="board-title">Leaderboard</h2>
+    <button id="board-close" type="button" aria-label="Close">✕</button>
+  </div>
+  <div class="tabs" role="tablist">
+    <button id="tab-level" type="button" role="tab">This level</button>
+    <button id="tab-world" type="button" role="tab">The world</button>
+  </div>
+  <div id="board-pick">
+    <button id="board-prev" type="button" aria-label="Previous level">‹</button>
+    <b id="board-level"></b>
+    <button id="board-next" type="button" aria-label="Next level">›</button>
+  </div>
+  <p id="board-status" role="status"></p>
+  <ol id="board-rows"></ol>
+  <p id="board-you"></p>
+  <button id="board-name" type="button"></button>
+</dialog>
+
+<dialog id="naming" class="card" aria-labelledby="name-label">
+  <form id="name-form" autocomplete="off">
+    <label id="name-label" for="name-input"><b>What shall the tables call you?</b><br>1 to 12 characters</label>
+    <input id="name-input" name="player" type="text" spellcheck="false" enterkeyhint="done">
+    <p id="name-error" role="alert"></p>
+    <span class="choices">
+      <button id="name-skip" type="button">Not now</button>
+      <button id="name-ok" type="submit">That’s me</button>
+    </span>
+  </form>
+</dialog>
+
+<dialog id="confirm" class="card">
+  <form method="dialog">
+    <p><b>Forget everything?</b><br>Every star, best time and opened level will be gone.</p>
+    <span class="choices">
+      <button value="keep" autofocus>Keep them</button>
+      <button value="forget">Forget all</button>
+    </span>
+  </form>
+</dialog>
+
+<script type="module" src="src/web/main.js"></script>
+</body>
+</html>

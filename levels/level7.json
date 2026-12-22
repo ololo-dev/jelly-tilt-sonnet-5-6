@@ -1,0 +1,15 @@
+{
+  "name": "The Flue",
+  "region": "ember",
+  "landmark": "chimney",
+  "ground": [[0, 12], [0, 2], [23, 2], [23, 6], [32, 6], [32, 7.1], [44, 7.1], [44, 15]],
+  "start": 2.5,
+  "flag": 40,
+  "par": 25,
+  "creatures": [["nib", 7.95], ["hoot", 18.7], ["rollo", 33.2]],
+  "berries": [5, 7, 9, 11, 36],
+  "blocks": [[[13.5, 3.3], [17, 3.3], [17, 13], [13.5, 13]]],
+  "gates": [{ "x": 29.5, "width": 0.7, "height": 8, "weight": 4, "plate": [25.5, 29.5] }],
+  "things": [{ "kind": "wind", "x": 20, "width": 3, "height": 5.6, "force": [0, 17] }],
+  "walkthrough": [[60, "right"], [561, "left"], [615, "none"], [687, "split"], [688, "right"], [1528, "gather"], [1645, "release"], [1798, "both"], [1864, "right"], [2314, "none"]]
+}

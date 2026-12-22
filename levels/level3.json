@@ -1,0 +1,17 @@
+{
+  "name": "Toadstool Terraces",
+  "region": "downs",
+  "landmark": "toadstools",
+  "ground": [[0, 11], [0, 2], [20, 2], [20, 5.2], [31, 5.2], [31, 8.4], [37, 8.4], [37, 9.6], [44, 9.6], [44, 16]],
+  "start": 3,
+  "flag": 40.5,
+  "par": 15,
+  "creatures": [["trundle", 12.45], ["puffkin", 21.7], ["gawp", 32.95]],
+  "berries": [6, 11.5, 14, 23.5, 34],
+  "things": [
+    { "kind": "spring", "x": 8, "width": 1.4, "kick": 5, "most": 7 },
+    { "kind": "spring", "x": 16.4, "width": 1.5, "kick": 9.4, "most": 10 },
+    { "kind": "spring", "x": 27.4, "width": 1.5, "kick": 9.4, "most": 10 }
+  ],
+  "walkthrough": [[60, "right"], [371, "none"], [539, "right"], [1166, "both"], [1226, "right"], [1380, "none"]]
+}

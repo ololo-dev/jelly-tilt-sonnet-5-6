@@ -1,0 +1,17 @@
+{
+  "name": "Bramble Run",
+  "region": "ember",
+  "landmark": "brambles",
+  "ground": [[0, 10], [0, 2], [12, 2], [16, 1.2], [27, 1.2], [31, 2], [40, 2], [40, 3.2], [46, 3.2], [46, 11]],
+  "start": 2.5,
+  "flag": 43,
+  "par": 17,
+  "creatures": [["hoot", 8.2], ["rollo", 23.45], ["nib", 32.7]],
+  "berries": [5, 7, 14, 25, 38.5],
+  "things": [
+    { "kind": "thorns", "x": 9.6, "width": 0.6 },
+    { "kind": "thorns", "x": 19, "width": 3 },
+    { "kind": "thorns", "x": 34, "width": 2.6 }
+  ],
+  "walkthrough": [[60, "right"], [610, "both"], [670, "right"], [992, "both"], [1052, "right"], [1242, "both"], [1302, "right"], [1537, "none"]]
+}

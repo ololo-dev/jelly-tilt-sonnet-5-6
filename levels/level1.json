@@ -1,0 +1,12 @@
+{
+  "name": "Meadow Run",
+  "region": "downs",
+  "landmark": "mill",
+  "ground": [[0, 8], [0, 2], [8, 2], [14, 0.5], [20, 0.5], [26, 2], [30, 2], [30, 3.2], [38, 3.2], [44, 1.7], [50, 1.7], [50, 8]],
+  "start": 3,
+  "flag": 47,
+  "par": 24,
+  "creatures": [["puffkin", 9.7], ["gawp", 24.95], ["trundle", 39.2]],
+  "berries": [11, 17, 23, 34, 41],
+  "walkthrough": [[72, "left"], [365, "right"], [1522, "left"], [1582, "both"], [1648, "right"], [2291, "none"]]
+}

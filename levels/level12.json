@@ -1,0 +1,21 @@
+{
+  "name": "Moonfall Summit",
+  "region": "moon",
+  "landmark": "summit",
+  "ground": [[0, 16], [0, 2], [11, 2], [11, 4.8], [30, 4.8], [30, 8], [39, 8], [39, 6.6], [50, 6.6], [50, 8], [58, 8], [58, 9.2], [66, 9.2], [66, 18]],
+  "start": 2.5,
+  "flag": 62.5,
+  "par": 42,
+  "creatures": [["bogle", 11.7], ["glim", 31.7], ["moth", 51.7]],
+  "berries": [4, 5.5, 7, [44, 8.5], 54],
+  "blocks": [[[23.4, 6.1], [25.2, 6.1], [25.2, 17], [23.4, 17]]],
+  "gates": [{ "x": 36.5, "width": 0.7, "height": 8, "weight": 4, "plate": [32.5, 36.5] }],
+  "things": [
+    { "kind": "spring", "x": 8.4, "width": 1.5, "kick": 9.4, "most": 10 },
+    { "kind": "thorns", "x": 17.6, "width": 1.2 },
+    { "kind": "wind", "x": 27, "width": 3, "height": 5.6, "force": [0, 17] },
+    { "kind": "thorns", "x": 39.4, "width": 10.2 },
+    { "kind": "ferry", "from": [39, 8], "to": [47.6, 8], "width": 2.4, "travel": 4.2, "wait": 2.4, "offset": 6.6 }
+  ],
+  "walkthrough": [[60, "right"], [557, "both"], [623, "right"], [803, "left"], [851, "none"], [945, "split"], [994, "right"], [1726, "gather"], [1806, "release"], [1806, "none"], [2376, "right"], [2520, "none"], [2544, "left"], [2568, "none"], [2592, "right"], [2664, "none"], [2736, "right"], [2808, "none"], [2880, "right"], [2928, "none"], [3180, "right"], [3607, "both"], [3673, "right"], [3984, "none"]]
+}

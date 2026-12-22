@@ -1,0 +1,18 @@
+{
+  "name": "The Toll Yard",
+  "region": "ember",
+  "landmark": "tollhouse",
+  "ground": [[0, 12], [0, 1], [4, 1], [4, 2], [36, 2], [36, 3], [47, 3], [47, 12]],
+  "start": 2.5,
+  "flag": 44,
+  "par": 16,
+  "creatures": [["hoot", 9.95], ["rollo", 23.2], ["nib", 36.7]],
+  "berries": [4.5, 6, 7.5, 9, 40],
+  "gates": [{ "x": 33, "width": 0.7, "height": 8, "weight": 4, "plate": [29, 33] }],
+  "things": [
+    { "kind": "spring", "x": 12, "width": 1.4, "kick": 8 },
+    { "kind": "thorns", "x": 14.8, "width": 3.6 },
+    { "kind": "thorns", "x": 26.5, "width": 1.4 }
+  ],
+  "walkthrough": [[60, "both"], [126, "right"], [769, "both"], [835, "right"], [1083, "both"], [1149, "right"], [1484, "none"]]
+}
